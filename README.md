@@ -105,7 +105,7 @@ superlinear speedup.
 ### Installation
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Coldpay018/QueueCraft.git
 cd QueueCraft
 docker volume create queuecraft-data
 docker compose up --build --scale worker=2
