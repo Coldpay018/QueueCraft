@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>QueueCraft Dashboard</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- Dashboard Header -->
+
+    <h1>QCraft</h1>
+
+    <p>Distributed Priority Job Scheduler</p>
+
+    <p id="system-status">Checking system status...</p>
+
+
+    <div class="dashboard-grid">
+
+        <!-- Job Submission Form -->
+
+        <section class="panel">
+
+            <h2>Submit a Job</h2>
+
+            <form id="job-form">
+
+                <label for="name">Job Name</label>
+                <input type="text" id="name"
+                       required maxlength="100">
+
+                <label for="task-type">Task Type</label>
+                <select id="task-type">
+                    <option value="simulation">Simulation</option>
+                    <option value="prime_count">Prime Counting</option>
+                </select>
+
+                <label for="priority">Priority</label>
+                <select id="priority">
+                    <option value="1">1 - Highest</option>
+                    <option value="2">2 - High</option>
+                    <option value="3" selected>3 - Normal</option>
+                    <option value="4">4 - Low</option>
+                    <option value="5">5 - Lowest</option>
+                </select>
+
+                <label for="duration">
+                    Duration / Execution Budget (seconds)
+                </label>
+
+                <input type="number" id="duration"
+                       min="1" max="60" value="10" required>
+
+                <div id="simulation-fields">
+
+                    <label for="failure-probability">
+                        Failure Probability
+                    </label>
+
+                    <input type="number"
+                           id="failure-probability"
+                           min="0" max="1" step="0.1"
+                           value="0" required>
+
+                </div>
+
+                <div id="prime-fields" hidden>
+
+                    <label for="limit">
+                        Prime Counting Limit
+                    </label>
+
+                    <input type="number" id="limit"
+                           min="2" max="1000000"
+                           value="100000" required>
+
+                </div>
+
+                <button type="submit">Submit Job</button>
+
+            </form>
+
+            <p id="submission-status"></p>
+
+        </section>
+
+
+        <!-- System Overview -->
+
+        <section class="panel overview-panel">
+
+            <h2>System Overview</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Jobs</span>
+                    <h3 id="total-count">0</h3>
+                </div>
+
+                <div class="stat-card pending">
+                    <span>Pending</span>
+                    <h3 id="pending-count">0</h3>
+                </div>
+
+                <div class="stat-card running">
+                    <span>Running</span>
+                    <h3 id="running-count">0</h3>
+                </div>
+
+                <div class="stat-card delayed">
+                    <span>Delayed</span>
+                    <h3 id="delayed-count">0</h3>
+                </div>
+
+                <div class="stat-card completed">
+                    <span>Completed</span>
+                    <h3 id="completed-count">0</h3>
+                </div>
+
+                <div class="stat-card failed">
+                    <span>Failed</span>
+                    <h3 id="failed-count">0</h3>
+                </div>
+
+            </div>
+
+
+            <!-- Redis Queue Monitor -->
+
+            <h2 class="queue-heading">Queue Monitor</h2>
+
+            <div class="queue-grid">
+
+                <div class="queue-card">
+
+                    <h3>Pending Queue</h3>
+
+                    <div id="pending-queue">
+                        Loading...
+                    </div>
+
+                </div>
+
+                <div class="queue-card">
+
+                    <h3>Processing Queue</h3>
+
+                    <div id="processing-queue">
+                        Loading...
+                    </div>
+
+                </div>
+
+                <div class="queue-card">
+
+                    <h3>Delayed Queue</h3>
+
+                    <div id="delayed-queue">
+                        Loading...
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p id="queue-status"></p>
+
+        </section>
+
+    </div>
+
+
+    <!-- Job Monitoring Table -->
+
+    <section class="panel monitor-panel">
+
+        <h2>Job Monitor</h2>
+
+        <p id="monitor-status">Loading jobs...</p>
+
+        <div class="table-container">
+
+            <table id="jobs-table">
+
+                <thead>
+                    <tr>
+                        <th>Job Name</th>
+                        <th>Task Type</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Retries</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+
+                <tbody id="jobs-body">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- JavaScript -->
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
