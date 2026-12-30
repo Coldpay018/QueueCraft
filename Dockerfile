@@ -8,7 +8,7 @@ COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY main.py redis_client.py scheduler.py worker.py recovery.py tasks.py ./
+COPY main.py redis_client.py scheduler.py worker.py recovery.py tasks.py background.py ./
 
 COPY static/ ./static/
 
