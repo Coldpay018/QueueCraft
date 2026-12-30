@@ -6,8 +6,41 @@ from fastapi.responses import FileResponse
 from pathlib import Path
 import uuid
 from redis_client import r
+from fastapi import Depends
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
+import os
+import secrets
 
-app = FastAPI()
+security = HTTPBasic(auto_error=False)
+
+def authenticate(
+    credentials: HTTPBasicCredentials | None = Depends(security)
+):
+    password = os.getenv("DEMO_PASSWORD")
+
+    if not password:
+        if os.getenv("RAILWAY_ENVIRONMENT"):
+            raise HTTPException(
+                status_code=503,
+                detail="Authentication not configured"
+            )
+        return
+
+    if (
+        credentials is None
+        or credentials.username != "demo"
+        or not secrets.compare_digest(
+            credentials.password.encode(),
+            password.encode()
+        )
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid credentials",
+            headers={"WWW-Authenticate": "Basic"}
+        )
+
+app = FastAPI(dependencies=[Depends(authenticate)])
 BASE_DIR = Path(__file__).resolve().parent
 
 app.mount(
