@@ -7,6 +7,20 @@ QueueCraft demonstrates asynchronous task processing,
 parallel execution, atomic state transitions and automatic
 failure recovery.
 
+## Live Demo
+
+[Access QueueCraft](https://queuecraft-production.up.railway.app/)
+
+The deployed application is password-protected.
+Demo access is available upon request.
+
+Hosted on Railway's free plan.
+Availability may vary depending on resource usage.
+
+## Dashboard
+
+![QueueCraft Dashboard](screenshots/dashboard.png)
+
 ## Features
 
 - Priority-based job scheduling with FIFO tie-breaking
@@ -21,9 +35,6 @@ failure recovery.
 - Live monitoring dashboard
 - Docker Compose-based containerization
 
-## Dashboard
-
-![QueueCraft Dashboard](screenshots/dashboard.png)
 
 ## Tech Stack
 
